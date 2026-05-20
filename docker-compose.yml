@@ -1,6 +1,6 @@
 services:
   backend:
-    image: yourusername/cloudtask-backend:latest
+    image: vivekkalwar/cloudtask-backend:latest
     environment:
       - PORT=5000
       - DATABASE_URL=sqlite:////app/data/tasks.db
@@ -12,7 +12,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: yourusername/cloudtask-frontend:latest
+    image: vivekkalwar/cloudtask-frontend:latest
     ports:
       - "8080:80"
     networks:
