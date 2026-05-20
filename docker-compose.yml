@@ -1,0 +1,30 @@
+services:
+  backend:
+    image: yourusername/cloudtask-backend:latest
+    environment:
+      - PORT=5000
+      - DATABASE_URL=sqlite:////app/data/tasks.db
+      - FLASK_ENV=production
+    volumes:
+      - sqlite-data:/app/data
+    networks:
+      - task-isolated-net
+    restart: unless-stopped
+
+  frontend:
+    image: yourusername/cloudtask-frontend:latest
+    ports:
+      - "8080:80"
+    networks:
+      - task-isolated-net
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+    driver: local
+
+networks:
+  task-isolated-net:
+    driver: bridge
